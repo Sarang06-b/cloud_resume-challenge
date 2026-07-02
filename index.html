@@ -182,9 +182,19 @@
 					<hr />
 					<h3>Find me on</h3>
 					<ul class="social">
-						<li><a href="#" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-						<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						<li><a href="#" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						<li><a href="https://linkedin.com/in/YOUR-LINKEDIN"
+   target="_blank"
+   rel="noopener noreferrer">
+							<span class="label">LinkedIn</span>
+						</a></li>
+						<li><a href="https://github.com/YOUR-GITHUB"
+   target="_blank"
+   rel="noopener noreferrer">
+							<span class="label">GitHub</span>
+						</a></li>
+						<li><a href="mailto:sarangbhadange06@gmail.com">
+							<span class="label">Email</span>
+						</a></li>
 					</ul>
 					<hr />
 				</div>
@@ -206,19 +216,35 @@
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
 
-</body>
-</html>
-<p>👁️ Visitors: <span id="counter">Loading...</span></p>
+<footer>
+    <ul id="copyright">
+        <li>&copy; Sarang Bhadange. All rights reserved.</li>
+        <li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+    </ul>
+
+    <div class="visitor-counter">
+        👁️ Visitors:
+        <span id="counter">Loading...</span>
+    </div>
+</footer>
 
 <script>
-  fetch("https://jiceztjlp6.execute-api.us-east-1.amazonaws.com/count-dep")
-    .then(response => response.json())
+fetch("https://jiceztjlp6.execute-api.us-east-1.amazonaws.com/count-dep")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Failed to fetch visitor count.");
+        }
+        return response.json();
+    })
     .then(data => {
-      document.getElementById("counter").innerText = data.count;
+        document.getElementById("counter").textContent = data.count ?? "Unavailable";
     })
     .catch(error => {
-      console.error(error);
-      document.getElementById("counter").innerText = "Unavailable";
+        console.error(error);
+        document.getElementById("counter").textContent = "Unavailable";
     });
 </script>
+
+</body>
+</html>
 
