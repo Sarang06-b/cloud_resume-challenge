@@ -154,29 +154,36 @@
 			</header>
 			<div class="row">
 				<div class="col-12">
-					<form method="post" action="#">
-						<div class="row">
-							<div class="col-6 col-12-small">
-								<input type="text" name="name" id="name" placeholder="Name" />
-							</div>
-							<div class="col-6 col-12-small">
-								<input type="email" name="email" id="email" placeholder="Email" />
-							</div>
-							<div class="col-12">
-								<input type="text" name="subject" id="subject" placeholder="Subject" />
-							</div>
-							<div class="col-12">
-								<textarea name="message" id="message" placeholder="Message"></textarea>
-							</div>
-							<div class="col-12">
-								<ul class="actions">
-									<li><input type="submit" value="Send Message" /></li>
-									<li><input type="reset" value="Clear Form" class="alt" /></li>
-								</ul>
-							</div>
-						</div>
-					</form>
-				</div>
+					<form id="contactForm">
+    <div class="row">
+        <div class="col-6 col-12-small">
+            <input type="text" id="name" placeholder="Name" required />
+        </div>
+
+        <div class="col-6 col-12-small">
+            <input type="email" id="email" placeholder="Email" required />
+        </div>
+
+        <div class="col-12">
+            <input type="text" id="subject" placeholder="Subject" required />
+        </div>
+
+        <div class="col-12">
+            <textarea id="message" placeholder="Message" required></textarea>
+        </div>
+
+        <div class="col-12">
+            <ul class="actions">
+                <li><button type="submit">Send Message</button></li>
+                <li><input type="reset" value="Clear Form" class="alt" /></li>
+            </ul>
+        </div>
+
+        <div class="col-12">
+            <p id="formStatus"></p>
+        </div>
+    </div>
+</form>
 
 				<div class="col-12">
 					<hr />
@@ -244,7 +251,39 @@ fetch("https://jiceztjlp6.execute-api.us-east-1.amazonaws.com/count-dep")
         document.getElementById("counter").textContent = "Unavailable";
     });
 </script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
 
+    const statusEl = document.getElementById('formStatus');
+    statusEl.innerText = "Sending...";
+
+    fetch("https://jiceztjlp6.execute-api.us-east-1.amazonaws.com/count-dep/contact", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            statusEl.innerText = "✅ Message sent!";
+            document.getElementById('contactForm').reset();
+        } else {
+            statusEl.innerText = "❌ Failed to send message.";
+        }
+    })
+    .catch(() => {
+        statusEl.innerText = "❌ Something went wrong.";
+    });
+});
+</script>
 </body>
 </html>
 
